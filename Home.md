@@ -133,6 +133,29 @@
     - 요소 관리
  
 ## 4 차시[표준입출력]
+### 표준 입력과 출력
+- 표준 출력
+  - print() 함수의 형식
+    - end, sep, file
+    - Formatting 형식: `print("[flags][width][.precision][type]"%(value))`
+      - flags: %로 지정하여 포맷팅을 시작함을 알림.
+      - width: 출력될 value의 전체 자리수
+      - .precision: 소수 이하 자릿수를 지정함
+      - type: 출력될 value의 데이터
+      - value: Tuple 형식이어야 함. 포맷 string 안데 들어가 있는 서식과 1:1로 매핑되어야 함.
+  - 출력 서식을 이용한 포멧팅
+  - format() 함수를 이용한 출력 포맷팅
+    - `S.format(*args, **kwargs)`
+      - "{} - {} - {}".format('a', 'b', 'c')    ==> `'a - b - a'`
+      - "{2} - {1} - {0}".format('a', 'b', 'c') ==> `'c - b - a'`
+      - '{name} - {nic_name}'.format(name = "Dominico", nic_name='puppy')  ==> `'Dominico - puppy'`
+      - "{0:<10} {1:5.2f}".format('apple :', 6.99)  ==> `apple :    6.99`
+- 표준 입력
+  - input() 함수
+    - 입력 받은 모든 데이터는 return이 문자열로 이루어짐. 필요 시 변환하여 사용한다.  
+      - int(input())
+      - list(input())
+      - intpu("a=")
 
 ## 5 차시[제어문]
 
