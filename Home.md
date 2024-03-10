@@ -1,6 +1,6 @@
 ## [Wiki Home](https://github.com/KwangtaekJung/KwangtaekJung.github.io/wiki)
 
-# [ITⓔ코칭] 파이썬으로 시작하는 친절한 코딩클래스
+# 파이썬으로 시작하는 친절한 코딩클래스
 
 ## 1 차시[Getting Start Python]
 - Chapter 1 Python 언어의 탄생
