@@ -2,34 +2,146 @@
 
 # [ITⓔ코칭] 파이썬으로 시작하는 친절한 코딩클래스
 
+## 1 차시[Getting Start Python]
+- Chapter 1 Python 언어의 탄생
+  - Python 프레임 워크
+    - <img src="https://github.com/KwangtaekJung/CIC_Getting_Start_Python/assets/78452555/0acf7d3e-858d-4d33-9fcb-bd1e7612449c" width=650>
+- Chapter 2 Python 구문과 실행
+  - Python 문법 특징
+    - 간결하고 가동성이 좋음.
+      - 코드 블록을 들여쓰기로 구분하여 소소 코드가 한눈에 들어옴. -> 공동 작입이 원활하게 구현되는 특징
+    - 동적(Dynamic)이다.
+      - 입력한 값을 바로 출력 구문으로 호출해서 사용
+      - 동적인 형(dynamic typing)과 동적인 해결(dynamic resolution of names) 사용
+      - 프로그램의 크기를 크게 줄여주면서 테스트에 용이함.
+    - 유니코드 제공
+      - 문자열이 모두 유니코드를 나타냄
+      - 한글, 한자 등의 언어 표현을 자유롭게 출력함 (값을 대입하고, 호출하는 역할)
+    - 세미콜론과 역슬래쉬
+      - 쉘: 코드작성 / 엔터: 다음 명령으로 이동하거나 들여쓰기 / 콜론(:): 문장 구분
+      - 세미콜론(;): 명령을 끝에 붙이지 않으며, 굳이 명령의 끝에 붙여도 오류가 나진 않음.
+      - 예외적으로 한 줄로 여러 개의 명령을 선언할 경우: 세미콜론으로 구분함.
+      - 역슬래쉬(\): 문장이 길어질 때 다음 줄까지 구문을 잇겠다는 의미
+  - Python 프로그램 설치
+    - Python 파일(3.9 버전) 설치
+    - Jupyter Notebook을 Python 명령을 통해 설치 후 실행
+      - 명령어 창에서 pip install jupyter로 설치하는 방법과 Anaconda를 통해 설치하는 방법이 있다.
 
-## 1 차시[Getting Start Python](https://learning.multicampus.com/lrn/common/lrnSsoLogin#link)04:52
-(12:41↑) 2/5
-학습여부 진행중 최초 학습시작 2024.03.10 14:06 최종 학습종료 2024.03.10 14:11
-## 2 차시[기본 자료형과 연산자](https://learning.multicampus.com/lrn/common/lrnSsoLogin#link)00:00
-(17:29↑) 0/6
-학습여부 미진행
-## 3 차시[자료형을 이용한 자료 관리](https://learning.multicampus.com/lrn/common/lrnSsoLogin#link)00:00
-(19:50↑) 0/5
-학습여부 미진행
-## 4 차시[표준입출력](https://learning.multicampus.com/lrn/common/lrnSsoLogin#link)00:00
-(21:05↑) 0/5
-학습여부 미진행
-## 5 차시[제어문](https://learning.multicampus.com/lrn/common/lrnSsoLogin#link)00:00
-(15:23↑) 0/6
-학습여부 미진행
-## 6 차시[함수](https://learning.multicampus.com/lrn/common/lrnSsoLogin#link)00:00
-(15:21↑) 0/5
-학습여부 미진행
-## 7 차시[클래스](https://learning.multicampus.com/lrn/common/lrnSsoLogin#link)00:00
-(14:47↑) 0/5
-학습여부 미진행
-## 8 차시[클래스의 상속과 다향성(Polymorphism)](https://learning.multicampus.com/lrn/common/lrnSsoLogin#link)00:00
-(19:15↑) 0/6
-학습여부 미진행
-## 9 차시[모듈](https://learning.multicampus.com/lrn/common/lrnSsoLogin#link)00:00
-(21:10↑) 0/5
-학습여부 미진행
-## 10 차시[Os 모듈과 파일 입출력](https://learning.multicampus.com/lrn/common/lrnSsoLogin#link)00:00
-(21:58↑) 0/6
-학습여부 미진행
+
+## 2 차시[기본 자료형과 연산자]
+- 식별자와 키워드
+  - 식별자의 정의,특징,규칙
+    - 프로그램에서 식별자를 사용할 수 있는 대상=값을 저장할 수 있는 곳
+    - 이름을 부여한 경우 이름로 값을 전달받아 저장됨: Name Space
+    - 식별자: 프로그램 언어에서 변수,함수,모듈,배열,객체,레이블 등 식별하기 위해 붙여진 이름
+  - 파이썬의 키워드
+    - 방법1) `help()`
+    - 방법2) 
+      ```
+      import keyword
+      print(dir(keyword))
+      print(keyword.kwlist)
+      ```
+  - 자료형의 정의
+    - Numbers
+      - ![image](https://github.com/KwangtaekJung/CIC_Getting_Start_Python/assets/78452555/01e71ba8-2d4d-4a5f-832f-f3aad1d283d9)
+  - 파이썬의 Numbers
+  - 파이썬의 Strings
+- 연산자
+
+## 3 차시[자료형을 이용한 자료 관리]
+### Sequences
+- 정의와 특징
+  - 여러 값을 순서대로 늘어 놓은 것을 하나의 묶음으로 저장하는 형식
+  - 문자열, 수치 등을 관리하는 기본 자료형
+  - 종류: str, tuple, list
+    - str='ABCE'
+    - list=['P','Y','T','H','O','N']
+    - tuple=(1,2,3,4)
+  - 특징
+    - 배열 형식: 문자열, 수치를 콤마로 나열해서 관리하는 형식
+    - 인덱싱(Indexing): 배열에 저장된 자료의 위치를 참조해서 활용할 수 있음.
+    - 슬라이싱: 특정 구간의 자료를 리턴할 수 있는 슬라이싱 기능을 가짐
+    - 연결과 반복: 자료를 연결하거나 반복할 수 있는 +, * 연산자를 이용할 수 있음.
+    - 자료확인: 인(in) 키워드를 이용하여 어떤 값이 시퀀스 자료에 속해 있는지 확인할 수 있음.
+- 종류
+  - String
+    - 문자열의 인덱싱
+    - 문자열의 슬라이싱: 저장되어 있는 인덱스의 값에 대한 새로운 값을 생성하여 리턴한다. 기존값에 영향을 주지 않음. 
+    - 문자열의 반복과 합치기
+    - String의 함수: 문자열 혹은 문자열 변수에 바로 이어서 점(.)을 찍은 다음 호출하여 사용
+
+  - Tuple
+    - 괄호 안 요소를 나열해 놓은 것
+    - 숫자와 문자를 함께 관리하는 자료형으로 값이 Sequence임
+    - 지정된 값은 변경할 수 없음.
+    - Tuple의 인덱싱
+      - 형태: 기본 tuple, 혼합형, nested tuple(tuple안에 또 다른 tuple로 관리되는 것)
+    - Tuple의 슬라이싱
+    - Tuple의 병합과 반복
+      - +,* 연산자를 이용해서 문자 합치가, 반복되는 횟수처럼 Tuple 값도 병합, 반복 구현 가능
+      - (1,2,3)+(4,5,6) => (1,2,3,4,5,6)
+      - (1,2,3)*3 => (1,2,3,1,2,3,1,2,3)
+    - Tuple의 함수
+
+  - List
+    - 파이썬의 Sequence 중 가장 많이 사용하는 자료형
+    - 인덱스, 슬라이싱, 매트릭스, 병합 및 반복 연산자, 함수를 이용해서 []로 나열된 여러 개의 데이터를 감싸서 저장 및 관리
+    - 자료를 얼마든지 수정할 수 있다는 장점을 지님.
+    - List의 인덱싱: 기본형, 혼합형, nested 형식의 매트릭스 리스트
+      - nested 형식의 매트릭스 리스트: `my_list=[[1,2], (3,4,5), [6,7,8]]`
+    - List의 병합과 반복: tuple과 동일
+    - 수정과 삭제 가능
+      ```
+      my_lsit=['cat', 'rat', 'dog', 'monkdy']
+      my_list[0]='puppy'
+
+      del my_list[0]
+      ```
+    - List 함수
+      - list.append(obj)
+      - list.insert(index, obj)
+      - list.remove(obj)
+      - list.sort(f)
+      - list.reverse()
+
+### Dictionary & Set
+- Dictionary
+  - 사전형 타입
+  - 자료 대입 시 {} 안에 콤마(,)로 값을 입력하며 key:value의 형태로 선언하는 구조
+  - 비정형 데이터 매핑 시 유용하게 사용
+  - Dictionary의 특징
+    - 정렬되지 않은(Unordered) 키-값의 쌍(key-value pair)
+    - 새로운 key 값 입력 시 key 값에 해당하는 value도 함께 입력해야 함.
+    - value의 값 -> 변경 가능, key값 -> 변경 불가능
+    - Key 호출 시 value를 리턴하는 구조
+  - Dictionary 함수
+    - my_dic.values()
+    - my_dic.keys()
+    - my_dic.items()  => 전체 목록을 리스트 객체로 리턴
+- Set
+  - Python에서 {}안에 저장된 자료를 지합 연산을 활용하여 자료 추출 혹은 연산을 하고자 할 때 사용하는 자료형
+  - Set의 특징
+    - 중복되지 않은 요소들의 모임을 가진 집합으로 임의의 순서를 가짐
+    - 공집합은 {}가 아닌 set() 함수로 만듦.({}는 Dictionary)
+    - 선언은 set()의 안에 자료 넣기 or tuple()안에 데이터 대입하기 or list[]로 데이터를 입력함.
+      - a=set('ABCDE123')
+      - b=set(['a', 'b', 'c', 4, 5, 6])
+    - 집합 연산인 차집합, 교집합, 합집합, 대칭차집합 등의 연산 구현 가능 -> 연산자를 통해서 바로 연산하거나 Set 함수를 통해 연산 가능
+  - Set의 함수
+    - 집합 연산
+    - 요소 관리
+ 
+## 4 차시[표준입출력]
+
+## 5 차시[제어문]
+
+## 6 차시[함수]
+
+## 7 차시[클래스]
+
+## 8 차시[클래스의 상속과 다향성(Polymorphism)]
+
+## 9 차시[모듈]
+
+## 10 차시[Os 모듈과 파일 입출력]
