@@ -156,7 +156,36 @@
       - int(input())
       - list(input())
       - intpu("a=")
+- 정규식
+  - 정의
+    - 특정한 규칙을 가진 문자열의 집합을 표현하는데 사용하는 형식 언어
+  - re 모듈
+    - 문자열과 패턴이 매칭되는지와 매칭된 패턴을 포함하는 유무를 빠르게 검사하는 정규 표현식 처리 장치 제공
+    - 함수를 통한 확장 문법과 함께 사용
+    - `import re`
+      - search(), match() 함수
+        - 패턴에 맞는 문자열 조건이 있다면 match object를 리턴함. 없을 경우 None을 리턴함.
+        - match 객체
+      - compile() 함수
+        - 자주 사용하는 패턴을 등록해서 사용함.
+        - flag를 이용해서 match를 간략하게 해주는 기능
+          - flag의 내용
+          - <img src="https://github.com/KwangtaekJung/CIC_Getting_Start_Python/assets/78452555/057f95b7-f343-4929-925e-d81f374d64b2" width=500>
+          - <img src="https://github.com/KwangtaekJung/CIC_Getting_Start_Python/assets/78452555/1e29c3f8-9fc0-41aa-a7bf-1a86c60a812b" widh=500>
+        ```
+        # \w = [a-zA-Z0-9_]   \s = [\t\n\r\f\v]를 포함한 공백 문자
+        import re
+        p = re.compile('(\w+)\s+(\w+)\s+(\w+)')
+        a = p.search('abc def\ ghi')
+        print(a.groups())
+        ```
+      - findall()
+        - 검색 문자열에서 패턴과 매칭되는 모든 경우를 찾아 리스트 객체로 반환
+        - 만약 match된 문자열이 없는 경우 빈 리스트를 반환한다.
+      - sub() 함수
+        - 패턴과 일치하는 문자열을 찾아서 변환하는 함수
 
+ 
 ## 5 차시[제어문]
 
 ## 6 차시[함수]
