@@ -305,6 +305,49 @@
       - Built-in: Python에서 제공하는 함수 내 내장된 영역
 
 ## 7 차시[클래스]
+1. 클래스
+- 정의
+  - OOP(Object Oriented Programming)
+    - 객체 지향 프로그램
+    - 데이터 처리를 하는 메소드들을 하나의 프로그램으로 설계하여 연동하는 객체를 중심으로 프로그램을 구현하는 언어
+  - 클래스
+    - 객체 지향 프로그램의 기본적인 사용자 정의 데이터 형
+      - 객체: 클래스의 타입으로 선언되었을 때 vs 인스턴스: 객체가 메모리에 할당되어 실제 사용될 때
+      - 객체:속성+행위 vs 클래스:변수+메소드
+    - public 멤버
+      - 기본적으로 모든 클래스 멤보들은 public이며, 함수들은 동적 바인딩(C++에서의 virtual 함수)임.
+      - 오브젝트 함수에서 오브젝느 멤보를 접근하는 shorthand가 없음.
+      - 모든 함수의 첫 인자가 self 키워드로 선언됨.
+    - method object
+      - 인스턴스의 속성이 소스코드 내에서 언급될 경우 -> 인터프리터는 우선 인스턴스의 클래스를 찾아봄.
+      - 만약 속성이 클래스의 유효한 함수 오브젝트일 경우 -> 인스턴스 오브젝트와 함수 오브젝트를 추상 오브젝트로 packing함.
+    - private member
+      - 파이썬은 private 함수나 변수를 키워드를 통해 명시적으로 지원하지 않음. -> 관습적으로 더블 언더스코어(__)로 시작하는 이름은 non-public으로 취급함.
+      - private 멤버의 필요성으로 인해 name mangling이라는 방법으로 private variable을 지원함.
+      - __로 시작하는 모든 이름들은 "__클래스명__이름"의 형식으로 변화됨.
+    - self
+      - Python만의 독특한 변수
+      - 모든 클래스 안에 모든 함수는 self(해당 클래스의 오브젝트를 지칭하는 연산자)를 반드시 명시
+- 클래스 선언
+  - 메소드에 지정하는 self
+    - 첫 번째 매개 인자를 self 인수라고 부름.
+    - self 인수의 의미: 객체 자신의 참조형을 가지고 있는 주소
+    - 모든 메소드는 최소 self 인수를 가져야 함.
+    - 객체를 통해 불려지는 메소드의 첫 번째 인수는 자동적으로 객체의 참조로 채워짐. -> self 인수를 넘겨줄 필요는 없음.
+    - self를 통해 클래스 내의 멤버나 메소드를 자유롭게 호출할 수 있음.
+    - <img src="https://github.com/KwangtaekJung/CIC_Getting_Start_Python/assets/78452555/3e1c8389-c2d5-431b-9fb7-2c73ab052391" width=700>
+
+2. Class의 내장 함수
+- 정의
+  - Python에서 모든 class 안에서 사용할 수 있는 특별한 메소드
+    - 인스턴스의 생성자(__init__)와 소멸자(__del__)
+    - 연산자 오버로드
+    - 인덱싱 관련 함수
+  - <img src="https://github.com/KwangtaekJung/CIC_Getting_Start_Python/assets/78452555/74dab239-6aae-4083-8c33-e18df5f72e53" width=750>
+- 연산자 오버로딩
+  - 기존에 있는 연산자의 기능을 바꿔 중복으로 정의하는 것
+  - 삼항 연산 불가
+  - <img src="https://github.com/KwangtaekJung/CIC_Getting_Start_Python/assets/78452555/d9f7b4b4-30a8-4f6e-8abf-edfe945ab84c" width=700>
 
 ## 8 차시[클래스의 상속과 다향성(Polymorphism)]
 
