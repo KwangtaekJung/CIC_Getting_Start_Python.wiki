@@ -350,6 +350,82 @@
   - <img src="https://github.com/KwangtaekJung/CIC_Getting_Start_Python/assets/78452555/d9f7b4b4-30a8-4f6e-8abf-edfe945ab84c" width=700>
 
 ## 8 차시[클래스의 상속과 다향성(Polymorphism)]
+1. 클래스 상속
+  - 정의
+    - 하나의 객체를 설계할 수 있는 구체(Concrete Class) 또는 단일 클래서를 또 다른 클래스가 기능 추가 및 변경, 특성을 추가하여 새로운 클래스를 정의하는 것
+    - 상속의 특징
+      - 클래스가 다른 클래스에게 상속 가능
+      - 멤버 변수와 메소드를 또다른 클래스에게 그대로 전해줌.
+      - 후손은 `선조클래스명.멤버`로 호출 가능
+      - 내부 함수(생성자,소멸자 등)는 상속 불가
+    - Python 상속의 목적
+      - 코드의 재사용성, 간결성, 확장성을 제공하는 것
+    - 상속 선언 방법
+      ``` 
+      class 후손 클래스 (선조 클래스, 선조 클래스명, ...):
+           <<코드>>
+      ```
+      - 괄호 안에 선조 클래스명을 명시하면 된다.
+      - 단일 상속과 다중 상속을 지원한다.
+      - <img src="https://github.com/KwangtaekJung/CIC_Getting_Start_Python/assets/78452555/7a9790c3-c492-4e99-81ab-f1f3b352be26" width=700>
+      - <img src="https://github.com/KwangtaekJung/CIC_Getting_Start_Python/assets/78452555/f3c52e8c-0447-4aae-939f-5c53176ed074" width=700>
+
+  - 상속의 선언 방법
+    - 상속 구조
+  - super()
+    - 명시적으로 후손 클래스에서 선조의 변수나 메소드를 가리킬 때 사용됨.
+    - 후손 클래스에서 후손이 가진 값을 선조 클래스의 생성자를 호출해서 대입하고자 할 때 이용하면 됨.
+    - <img src="https://github.com/KwangtaekJung/CIC_Getting_Start_Python/assets/78452555/76706e5e-89b9-4ba9-b249-df4d24ac1d62" width= 700>
+  - 오버라이딩(overriding)
+    - 메소드 재정의, 이미 정의되어 있는 메소드의 기능을 변경해서 새로 정의하는 것
+    - 특징
+      - 선조 클래스에 존재해야 한다.
+      - 선조에서 선언한 메소드 명은 후손 사용 시에도 동일해야 한다.
+      - 메소드의 파라미터 개수가 동일해야 한다.
+      - 메소드의 리턴형이 달라도 됨.
+      - <img src="https://github.com/KwangtaekJung/CIC_Getting_Start_Python/assets/78452555/4fccdbea-2c4b-4301-8e2a-1afb374a8057" width=700>
+  - 다중 상속
+    - 다중 상속의 특징
+      - 2개 이상의 부모가 같은 메소드를 가질 경우, 먼저 정의된 선조의 메소드가 호출됨.
+2. 다형성
+  - 정의
+    - 어떤 한 요소에 여러 개념을 넣어 놓은 것
+    - 일반적인 오버라이딩이나 오버로딩을 의미함.
+    - <img src="https://github.com/KwangtaekJung/CIC_Getting_Start_Python/assets/78452555/bd22b79e-e747-4ca2-88ea-ca59e5bbe66e" width=700>
+    - 다형성의 특징
+      - 상속 관계의 클래이스이ㅕㄴ서 후손 클래스 객체에서 작돟마.
+      - 후손 클래스 객체의 메소드 호출은 선조 클래스 유형의 변수를 통해야 하며 호출된 메소드는 선조 클래스의 멤버임.
+  - 추상화
+    - <img src="https://github.com/KwangtaekJung/CIC_Getting_Start_Python/assets/78452555/c89a7dae-cb87-4321-b054-d284b199faa7" width=700>
+    - <img src="https://github.com/KwangtaekJung/CIC_Getting_Start_Python/assets/78452555/62b2a393-4e31-471b-902e-2d4e51d1187e" width=700>
+    - <img src="https://github.com/KwangtaekJung/CIC_Getting_Start_Python/assets/78452555/c5300b22-2636-4d8e-91b2-9b8e9c2db5d5" width=700>
+    - 추상 클래스
+      - 1개 이상의 추상 메소드를 가진 클래스
+      - 인스턴스 생성이 불가능하고, 상속을 통해 후손 클래스는 추상 메소드를 구현해야 함.
+      - ABCMeta
+        - Abstract Base Classes Meta Class의 줄임말.
+        - 추상 클래스를, 메타 클래스를 이용해서 만들기 위해 선언됨.
+      - @abstractmethod
+        - 추상 메소드의 속성과 정의를 선언하는데 사용됨.
+        - `from abc import abstractmethod, ABCMeta`
+    - @의 사용
+      - `@abstractmethod`: 메소드를 추상 메서드로 지정함.
+      - `@property`: 메소드를 변수로 호출할 수 있도록 지정함.
+      - `@staticmethod`: 정적 메소드로 선언
+      - `@classmethod`: 클래스 인스턴스 메소드로 선언
+    - <img src="https://github.com/KwangtaekJung/CIC_Getting_Start_Python/assets/78452555/f9618026-b933-4887-abbc-bfbcb6dace62" width=700>
+    - <img src="https://github.com/KwangtaekJung/CIC_Getting_Start_Python/assets/78452555/e004752d-7329-4728-80f8-6b163fadef73)" width=400>
+3. Exception handling
+  - 정의
+    - 에러를 잡고 처리하는 방법
+    - <img src="https://github.com/KwangtaekJung/CIC_Getting_Start_Python/assets/78452555/4ec30d79-79cb-4aac-afc6-2ba6cfe833ed" width=500>
+    - 예외의 특징
+    - Exception Handling
+      - <src img="https://github.com/KwangtaekJung/CIC_Getting_Start_Python/assets/78452555/60144538-b22c-4079-99d7-33b4fb5d32a9" width=500>
+    - 사용자 Exception
+      - raise를 이용하여 객체를 호출한다.
+      - <img src="https://github.com/KwangtaekJung/CIC_Getting_Start_Python/assets/78452555/63d86862-a756-448b-8fea-2126be555400" width=600>
+
 
 ## 9 차시[모듈]
 
