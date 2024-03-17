@@ -396,9 +396,9 @@
       - 상속 관계의 클래이스이ㅕㄴ서 후손 클래스 객체에서 작돟마.
       - 후손 클래스 객체의 메소드 호출은 선조 클래스 유형의 변수를 통해야 하며 호출된 메소드는 선조 클래스의 멤버임.
   - 추상화
-    - <img src="https://github.com/KwangtaekJung/CIC_Getting_Start_Python/assets/78452555/c89a7dae-cb87-4321-b054-d284b199faa7" width=700>
-    - <img src="https://github.com/KwangtaekJung/CIC_Getting_Start_Python/assets/78452555/62b2a393-4e31-471b-902e-2d4e51d1187e" width=700>
-    - <img src="https://github.com/KwangtaekJung/CIC_Getting_Start_Python/assets/78452555/c5300b22-2636-4d8e-91b2-9b8e9c2db5d5" width=700>
+    - <img src="https://github.com/KwangtaekJung/CIC_Getting_Start_Python/assets/78452555/c89a7dae-cb87-4321-b054-d284b199faa7" width=500>
+    - <img src="https://github.com/KwangtaekJung/CIC_Getting_Start_Python/assets/78452555/62b2a393-4e31-471b-902e-2d4e51d1187e" width=600>
+    - <img src="https://github.com/KwangtaekJung/CIC_Getting_Start_Python/assets/78452555/c5300b22-2636-4d8e-91b2-9b8e9c2db5d5" width=600>
     - 추상 클래스
       - 1개 이상의 추상 메소드를 가진 클래스
       - 인스턴스 생성이 불가능하고, 상속을 통해 후손 클래스는 추상 메소드를 구현해야 함.
