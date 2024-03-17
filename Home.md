@@ -428,5 +428,109 @@
 
 
 ## 9 차시[모듈]
+1. 모듈
+  - 파이썬의 모듈
+    - Code를 담고 있는 파이썬 파일
+    - Python에 함수, 클래스 전역 변수 등과 함께 다른 Object들의 Group을 정의함.
+    - 거의 대부분 Python source code를 포함하지만 Compile된 C, C++ object file도 있으며 동일한 방식으로 사용됨.
+    - 폴더로 묶여 있다면 패키지 구현 가능
+    ```
+    import sys
+    dir(sys)
+    sys.path
+    ```
+      - DLLs: 파이썬이 실행하는 부분과 응용 프로그램 확장형 모듈을 추가할 수 있는 라이브러리 형식 제공
+      - include: C언어에서 제공한 헤더 파일을 참조해서 사용할 수 있게끔 구현
+      - Lib: 확장자 py와 package로 구현됨.
+        - datetime.py 모듈 살펴보기
+          ```
+          import datetime
+          dir(datetime)  ==> __all__ 목록과 dir 목록 속 내용이 동일함을 확인할 수 있다.
+          ```
+      - site-packages: import를 자동으로 사용할 수 있는 라이브러리와 추가적으로 설치된 라이브러리 확인 가능
+      - __pychche__: Python이 compile된 모듈들을 제공함.
+    - 모듈을 사용하는 이유
+      - 연관성이 있는 모듈만을 load하여 프로그램 시작 시간을 줄임.
+      - 필요한 모듈을 손쉽게 추가하여 사용할 수 있음.
+      - 별도의 네임스페이스를 가져 독립적으로 작업 가능
+        - 같은 이름의 파일이 package 이름으로 구분하여 충돌 문제 최소화
+      - python 자체 관리를 용이하게 함.
+        - 대부분의 표준 python 함수들은 language의 core 내 build되지 않고 필요 시 load될 수 있도록 특정 modules를 통헤 제공됨.
+
+    - 모듈의 사용
+      - ![image](https://github.com/KwangtaekJung/CIC_Getting_Start_Python/assets/78452555/5be1c91b-e847-4af6-b74b-75d7c5fd9ff9)
+      - 현재 python의 기본 module 검색 경로는 import sys를 통해 sys.path로 편히라게 확인 가능함.
+        - Window의 경우 python path 레지스트리 변수로 확인 가능
+  - sys 모듈
+    - Phthon 인터프리터와 관련된 정보와 기능을 제공하는 module
+    - 모듈을 import 하는 방법
+      - `import 모듈명`
+        - Package가 있을 경우 => `import package.모듈명`으로 호출됨.
+      - `from 모듈명 import 컴포넌트, 컨포넌트...`
+        - 모듈 내 import로 지정한 컴포넌트들을 현재의 네임 스페이스로 로딩이 됨.
+      - `import 모듈명 as 새 모듈명` 또는 `from 모듈명 import 컴포넌트 as 새 컴포넌트`
+        - 모듈이나 컴포넌트를 로딩하면서 이름을 변경시키는 것
+        - 네임 스페이스 충돌을 방지하거나 긴 이름에 대한 대처
+        - 컨포넌트
+          - 여러 개의 프로그램 함수들을 모아 하나의 특정한 기능을 수행할 수 있도록 구성한 작은 기능적 단위
+          - Module 안 클래스나 함수를 다른 이름으로 별칭을 줘서 사용 시 구현
+      - from import 구문
+      - import as 또는 from import as 구문
+    - 사용자 라이브러리 생성 추가 후 import 구현하기
+      - ![image](https://github.com/KwangtaekJung/CIC_Getting_Start_Python/assets/78452555/fe9bea4d-1018-48c2-b8da-5697ef95bc7a)
+        ```
+        sys.path.append("C"\\mylib")
+        sys.path
+        import mypackage.my
+        dir(mypackage)
+        dir(mypackage.my)
+        mypackage.my.pi
+        mypackage.my.area(5)
+        ```
+        ```
+        from mypackage.my import pi
+        dir()   ==> pi가 목록에 추가되어 있다.
+        pi
+        from mypackage.my import pi as mypi
+        dir()
+        mypi
+        ```
+      - import sys path에서 append를 할 경우
+        - 전혀 다른 경로에 있는 package이기 때문에 python 실행 때마다 append 필요
+      - 전역으로 심고 import를 하고 싶은 경우
+        - Python 폴더 > Lib > site-packages > mypackage 복사 후 붙여 넣기
+    - Python의 namespace
+      - namespace
+        - Python에서 제공하는 전체 module은 help('modules')의 명령으로 확인 가능
+        - 구분자들과 objects들을 매핑시켜 줄 경우 보통 dictionary로 표현됨.
+        - https://docs.python.org/3/library
+      - __builtins__: 주어진 모듈 내 정의된 name들의 리스트를 반환하는 내장 함수
+        - `print(dir(__builtins__)`
+      - `locals()`
+      - `globals()`
+      - `print(help(dir))`  => `dir.__doc__`의 내용과 동일
+2. 수학 함수 모듈과 datetime 모듈
+  - math 모듈: (print(dir(math))
+  - random 모듈
+  - decimal 모듈
+    - 값을 이진수로 변환한 후 정규화하여 다시 정형화된 형식으로 표현함.
+      - 결과값이 오버플로우 될 경우: 무한대 값
+      - 결과값이 언더플로우 될 경우: 비정상값 또는 0이 됨.
+    - 진법 변환 에러에 대한 정확한 결과값을 얻을 수 있음.
+      - <img src="https://github.com/KwangtaekJung/CIC_Getting_Start_Python/assets/78452555/a356fa0d-e985-4a03-8489-837e4908a5fd" width=600>
+      - <img src="https://github.com/KwangtaekJung/CIC_Getting_Start_Python/assets/78452555/69f3e91f-02c3-4e4b-99a3-3ddf61474a76" width=650>
+    - decimal.DefaultContext
+    - decimal.BasicContext
+    - decimal.ExtendedContext
+  - datetime 모듈 (from datetime import date, time, datetime, timedelta)
+    - date 클래스
+    - time 클래스 
+    - datetime 클래스
+    - timedelta 클래스: 두 날짜 혹은 시간 사이의 기간을 표현함.
+    - zoneinfo 모듈
+      - <img src="https://github.com/KwangtaekJung/CIC_Getting_Start_Python/assets/78452555/34289974-3ef7-4cad-8e44-543e09106f41" width=600>
+    - calenda 모듈
+
+
 
 ## 10 차시[Os 모듈과 파일 입출력]
